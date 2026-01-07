@@ -23,7 +23,7 @@ export default function LoginPage() {
           <p className="text-lg">ANYWHERE</p>
         </div>
         <div className="text-2xl font-semibold tracking-widest">
-          LOGI
+          LOGIN
         </div>
       </header>
 
