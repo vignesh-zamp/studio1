@@ -21,7 +21,7 @@ export function MobileGuard({ children }: { children: React.ReactNode }) {
         <div className="m-4 border border-primary p-8 text-center">
           <h1 className="text-lg text-primary">ACCESS DENIED</h1>
           <p className="mt-4 text-sm">
-            MarketPulse Terminal requires a desktop browser with a minimum width of 1280px.
+            Bloomberg Terminal requires a desktop browser with a minimum width of 1280px.
           </p>
         </div>
       </div>

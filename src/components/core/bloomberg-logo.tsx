@@ -8,7 +8,7 @@ export function BloombergLogo({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="font-bold text-sm tracking-tighter">MarketPulse</span>
+      <span className="font-bold text-sm tracking-tighter">Bloomberg</span>
     </div>
   );
 }

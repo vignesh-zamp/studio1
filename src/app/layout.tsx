@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { MobileGuard } from '@/components/mobile-guard';
 
 export const metadata: Metadata = {
-  title: 'MarketPulse Terminal',
+  title: 'Bloomberg Terminal',
   description: 'A Bank of America internal demo tool inspired by the Bloomberg Terminal.',
 };
 
