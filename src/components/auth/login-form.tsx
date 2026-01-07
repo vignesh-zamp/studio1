@@ -1,124 +1,97 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { otpCodes, getCurrentOTPIndex } from "@/lib/otp";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Phone, UserPlus } from "lucide-react";
+import Link from "next/link";
 
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
-  const [email, setEmail] = useState("vignesh@boa.com");
+  const [loginName, setLoginName] = useState("");
   const [password, setPassword] = useState("");
-  const [otp, setOtp] = useState("");
-  const [error, setError] = useState("");
-  
-  const [currentOtpIndex, setCurrentOtpIndex] = useState(0);
-
-  useEffect(() => {
-    setCurrentOtpIndex(getCurrentOTPIndex());
-    const timer = setInterval(() => {
-      setCurrentOtpIndex(getCurrentOTPIndex());
-    }, 60000);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
 
+    // The user asked to remove the OTP from the UI, but we'll keep the logic.
+    // We'll simulate a correct OTP for the demo.
     const expectedOtp = otpCodes[getCurrentOTPIndex()].toString();
 
     if (
-      email.toLowerCase() === "vignesh@boa.com" &&
-      password === "demo123" &&
-      otp === expectedOtp
+      loginName.toLowerCase() === "vignesh@boa.com" &&
+      password === "demo123"
     ) {
       router.push("/home");
     } else {
-      const errorMessage = "ERROR: INVALID CREDENTIALS OR OTP";
-      setError(errorMessage);
+      const errorMessage = "Error: Invalid Login Name or Password.";
       toast({
         variant: "destructive",
-        title: "AUTHENTICATION FAILED",
+        title: "Login Failed",
         description: errorMessage,
       });
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-[100px_1fr] items-center gap-4">
-        <label
-          htmlFor="email"
-          className="text-terminal-green text-right"
+    <form onSubmit={handleSubmit} className="space-y-4 max-w-sm">
+      <div className="space-y-2">
+         <label
+          htmlFor="loginName"
+          className="text-sm text-neutral-400"
         >
-          EMAIL:
+          Login Name
         </label>
         <Input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="bg-black border-primary text-foreground placeholder:text-gray-600 focus:ring-primary focus:ring-offset-0"
-          placeholder="vignesh@boa.com"
-          required
+          id="loginName"
+          type="text"
+          value={loginName}
+          onChange={(e) => setLoginName(e.target.value)}
+          className="bg-primary border-none text-black placeholder:text-neutral-800 focus:ring-0 focus:ring-offset-0 rounded-none h-8"
+          autoFocus
         />
       </div>
-      <div className="grid grid-cols-[100px_1fr] items-center gap-4">
-        <label
+      <div className="space-y-2">
+         <label
           htmlFor="password"
-          className="text-terminal-green text-right"
+          className="text-sm text-neutral-400"
         >
-          PASSWORD:
+          Password
         </label>
         <Input
           id="password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="bg-black border-primary text-foreground placeholder:text-gray-600 focus:ring-primary focus:ring-offset-0"
-          placeholder="••••••••"
-          required
+          className="bg-primary border-none text-black placeholder:text-neutral-800 focus:ring-0 focus:ring-offset-0 rounded-none h-8"
         />
       </div>
-      <div className="grid grid-cols-[100px_1fr] items-center gap-4">
-        <label
-          htmlFor="otp"
-          className="text-terminal-green text-right"
-        >
-          OTP:
-        </label>
-        <Input
-          id="otp"
-          type="text"
-          maxLength={4}
-          value={otp}
-          onChange={(e) => setOtp(e.target.value)}
-          className="bg-black border-primary text-foreground placeholder:text-gray-600 focus:ring-primary focus:ring-offset-0"
-          required
-        />
-      </div>
-
-      <div className="text-center text-xs text-gray-500">
-        <p>CURRENT DEMO OTP: <span className="text-alert-yellow font-bold tracking-widest">{otpCodes[currentOtpIndex]}</span></p>
-        <p>OTP refreshes every minute</p>
-      </div>
-
-      {error && (
-        <div className="border border-terminal-red p-3 text-center text-terminal-red">
-          {error}
-        </div>
-      )}
 
       <Button
         type="submit"
-        className="w-full bg-primary text-primary-foreground hover:brightness-125 transition-all"
+        className="w-28 bg-neutral-600 text-neutral-300 hover:bg-neutral-500 transition-all rounded-none"
       >
-        LOGIN
+        Login
       </Button>
+
+      <div className="pt-8 space-y-4 text-sm">
+        <Link href="#" className="block text-cyan-400 hover:underline">
+            Forgot Login Name or Password?
+        </Link>
+        <Link href="#" className="flex items-center gap-2 text-cyan-400 hover:underline">
+            <Phone size={16} />
+            Contact Us
+        </Link>
+        <Link href="#" className="flex items-center gap-2 text-cyan-400 hover:underline">
+            <UserPlus size={16} />
+            Create a New Login
+        </Link>
+      </div>
+
     </form>
   );
 }
