@@ -8,7 +8,7 @@ import { BloombergLogo } from "./bloomberg-logo";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { INDUSTRIES } from "@/lib/constants";
-import { Popover, PopoverContent, PopoverTrigger, PopoverAnchor } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 export function AppHeader() {
@@ -38,7 +38,7 @@ export function AppHeader() {
 
       <div className="flex-1 max-w-2xl">
         <Popover open={isSearchFocused && searchQuery.length > 0} onOpenChange={setIsSearchFocused}>
-          <PopoverAnchor asChild>
+          <PopoverTrigger asChild>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/50" />
               <Input
@@ -61,7 +61,7 @@ export function AppHeader() {
                 </Button>
               )}
             </div>
-          </PopoverAnchor>
+          </PopoverTrigger>
           <PopoverContent 
             className="w-[var(--radix-popover-trigger-width)] p-0 border-primary bg-black text-foreground"
             onOpenAutoFocus={(e) => e.preventDefault()}
