@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        body: ["'IBM Plex Mono'", 'monospace'],
+        headline: ["'IBM Plex Mono'", 'monospace'],
+        code: ["'IBM Plex Mono'", 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -48,6 +48,9 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        'terminal-green': 'hsl(var(--terminal-green))',
+        'terminal-red': 'hsl(var(--terminal-red))',
+        'alert-yellow': 'hsl(var(--alert-yellow))',
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
@@ -68,8 +71,8 @@ export default {
       },
       borderRadius: {
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        md: 'var(--radius)',
+        sm: 'var(--radius)',
       },
       keyframes: {
         'accordion-down': {
@@ -88,10 +91,34 @@ export default {
             height: '0',
           },
         },
+        'pulse-red': {
+          '0%, 100%': {
+            borderColor: 'hsl(var(--terminal-red))',
+            boxShadow: '0 0 0 0 hsl(var(--terminal-red) / 0.7)',
+          },
+          '70%': {
+            boxShadow: '0 0 0 10px hsl(var(--terminal-red) / 0)',
+          },
+        },
+        'pulse-orange': {
+          '0%, 100%': {
+            boxShadow: '0 0 0 0 hsl(var(--primary) / 0.7)',
+          },
+          '70%': {
+            boxShadow: '0 0 0 10px hsl(var(--primary) / 0)',
+          },
+        },
+        'news-scroll': {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'pulse-red': 'pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'pulse-orange': 'pulse-orange 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'news-scroll': 'news-scroll 60s linear infinite',
       },
     },
   },
