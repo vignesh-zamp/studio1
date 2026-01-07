@@ -12,23 +12,26 @@ import Link from "next/link";
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
-  const [loginName, setLoginName] = useState("");
-  const [password, setPassword] = useState("");
+  const [loginName, setLoginName] = useState("vignesh@boa.com");
+  const [password, setPassword] = useState("demo123");
+  const [otp, setOtp] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // The user asked to remove the OTP from the UI, but we'll keep the logic.
-    // We'll simulate a correct OTP for the demo.
     const expectedOtp = otpCodes[getCurrentOTPIndex()].toString();
 
     if (
       loginName.toLowerCase() === "vignesh@boa.com" &&
-      password === "demo123"
+      password === "demo123" &&
+      otp === expectedOtp
     ) {
       router.push("/home");
     } else {
-      const errorMessage = "Error: Invalid Login Name or Password.";
+      let errorMessage = "Error: Invalid Login Name or Password.";
+      if (otp !== expectedOtp) {
+          errorMessage = "Error: Invalid Security Code.";
+      }
       toast({
         variant: "destructive",
         title: "Login Failed",
@@ -53,6 +56,21 @@ export function LoginForm() {
           onChange={(e) => setLoginName(e.target.value)}
           className="bg-primary border-none text-black placeholder:text-neutral-800 focus:ring-0 focus:ring-offset-0 rounded-none h-8"
           autoFocus
+        />
+      </div>
+      <div className="space-y-2">
+        <label
+          htmlFor="otp"
+          className="text-sm text-neutral-400"
+        >
+          Bloomberg Key/OTP
+        </label>
+        <Input
+          id="otp"
+          type="text"
+          value={otp}
+          onChange={(e) => setOtp(e.target.value)}
+          className="bg-primary border-none text-black placeholder:text-neutral-800 focus:ring-0 focus:ring-offset-0 rounded-none h-8"
         />
       </div>
       <div className="space-y-2">
