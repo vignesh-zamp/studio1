@@ -1,8 +1,7 @@
-// This generates a static list of 1440 random 4-digit OTPs.
+import codes from './codes.json';
+
 // In a real application, this would be securely managed.
-export const otpCodes = Array.from({ length: 1440 }, () =>
-  Math.floor(1000 + Math.random() * 9000)
-);
+export const otpCodes = codes as Record<string, number>;
 
 /**
  * Calculates the current minute of the day (0-1439).
